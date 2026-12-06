@@ -2,6 +2,7 @@
 .git/
 __pycache__/
 .pytest_cache/
+tests/
 *.db
 chroma_db/
 .env

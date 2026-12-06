@@ -1594,7 +1594,7 @@ wheels = [
 [[package]]
 name = "local-rag-lab"
 version = "0.1.0"
-source = { editable = "." }
+source = { virtual = "." }
 dependencies = [
     { name = "chromadb" },
     { name = "fastapi", version = "0.162.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
@@ -1617,7 +1617,7 @@ requires-dist = [
     { name = "fastapi", specifier = ">=0.162.5" },
     { name = "openai", specifier = ">=3.57.0" },
     { name = "python-docx", specifier = ">=1.2.0" },
-    { name = "python-dotenv", specifier = ">=1.2.4" },
+    { name = "python-dotenv", specifier = ">=1.2.2" },
     { name = "uvicorn", specifier = ">=0.54.0" },
 ]
 

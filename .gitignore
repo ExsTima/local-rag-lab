@@ -6,9 +6,13 @@ dist/
 wheels/
 *.egg-info
 
-# Virtual environments
-.venv
+# Virtual environments & test cache
+.venv/
+.pytest_cache/
+
+# Local data, secrets & notes
 *.db
 chroma_db/
-.pytest_cache/
 .env
+docs/
+council-transcripts/

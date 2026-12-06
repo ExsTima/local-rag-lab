@@ -1,26 +1,25 @@
 [project]
 name = "local-rag-lab"
 version = "0.1.0"
-description = "Add your description here"
+description = "FastAPI REST API service with SQLite CRUD and local RAG over documents (ChromaDB + LM Studio)"
 requires-python = ">=3.10"
 dependencies = [
     "chromadb>=1.5.9",
     "fastapi>=0.162.5",
     "openai>=3.57.0",
     "python-docx>=1.2.0",
-    "python-dotenv>=1.2.4",
+    "python-dotenv>=1.2.2",
     "uvicorn>=0.54.0",
 ]
-
-[project.scripts]
-local-rag-lab = "local_rag_lab:main"
-
-[build-system]
-requires = ["uv_build>=0.13.7,<0.14.0"]
-build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
     "httpx>=0.28.1",
     "pytest>=9.2.0",
 ]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+# Avoid Windows %TEMP% pytest-current junction permission errors
+addopts = "--basetemp=.pytest_cache/tmp"
