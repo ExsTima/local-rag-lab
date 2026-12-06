@@ -9,6 +9,7 @@ wheels/
 # Virtual environments & test cache
 .venv/
 .pytest_cache/
+.pytest_tmp/
 
 # Local data, secrets & notes
 *.db
