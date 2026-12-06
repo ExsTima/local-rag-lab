@@ -4,7 +4,11 @@ from pydantic import BaseModel
 import sqlite3
 import chromadb
 from openai import OpenAI
+from contextlib import asynccontextmanager
+import os
+from dotenv import load_dotenv
 
+load_dotenv()
 
 class TaskIn(BaseModel):
     title: str
@@ -13,10 +17,14 @@ class TaskIn(BaseModel):
 class AskIn(BaseModel):
   question: str
 
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    init_db() 
+    yield
 
-  
-app = FastAPI()
-DB_PATH = "app.db"
+ 
+app = FastAPI(lifespan=lifespan)
+DB_PATH = os.getenv("DB_PATH", "app.db")
 
 @app.get("/hello")
 def say_hello():
@@ -111,7 +119,7 @@ def init_db():
 
 
 def run_rag(question: str) -> tuple[str, list[str]]:
-    chroma = chromadb.PersistentClient(path="./chroma_db")
+    chroma = chromadb.PersistentClient(path=os.getenv("CHROMA_PATH", "./chroma_db"))
     collection = chroma.get_or_create_collection(name="docs_kb")
     results = collection.query(query_texts=[question], n_results=3)
     chunks = results["documents"][0]
@@ -124,9 +132,9 @@ def run_rag(question: str) -> tuple[str, list[str]]:
         "Если ответа нет, скажи: 'В документах нет информации'.\n\n"
         f"<context>\n{context}\n</context>\n\nВопрос: {question}"
     )
-    llm = OpenAI(base_url="http://localhost:1234/v1", api_key="lm-studio")
+    llm = OpenAI(base_url=os.getenv("LLM_BASE_URL", "http://localhost:1234/v1"), api_key=os.getenv("LLM_API_KEY", "lm-studio"))
     resp = llm.chat.completions.create(
-        model="local-model",
+        model=os.getenv("LLM_MODEL", "local-model"),
         messages=[{"role": "user", "content": prompt}],
         temperature=0.0,
     )

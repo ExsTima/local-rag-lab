@@ -6,6 +6,7 @@ import api
 client = TestClient(app)
 
 
+
 def test_hello():
   res = client.get("/hello")
   assert res.status_code == 200
@@ -65,3 +66,5 @@ def test_ask_logs(monkeypatch):
     assert res.status_code == 200
     assert len(res.json()["logs"]) == 1
     assert res.json()["logs"][0][1] == "Что в документе?"
+
+
