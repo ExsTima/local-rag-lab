@@ -1,0 +1,9 @@
+.venv/
+.git/
+__pycache__/
+.pytest_cache/
+*.db
+chroma_db/
+.env
+docs/
+council-transcripts/
