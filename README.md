@@ -1,5 +1,11 @@
 # Local RAG Lab
 
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.162%2B-009688.svg)](https://fastapi.tiangolo.com/)
+[![Docker](https://img.shields.io/badge/Docker-ready-2496ED.svg)](Dockerfile)
+[![CI](https://github.com/ExsTima/local-rag-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/ExsTima/local-rag-lab/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 Модульный REST API сервис на **FastAPI** для управления задачами (CRUD) и локального **RAG** (вопросно-ответного поиска по документам `.docx`, `.txt`, `.md`) на базе **ChromaDB**, **LM Studio** и **SQLite**.
 
 ## Возможности
@@ -34,9 +40,12 @@ local-rag-lab/
 │   └── index_docs.py    # CLI-скрипт индексации документов из docs/
 ├── tests/
 │   └── test_api.py      # Интеграционные и unit-тесты
+├── .github/workflows/
+│   └── ci.yml           # GitHub Actions: автозапуск pytest
 ├── Dockerfile
 ├── .dockerignore
 ├── .env.example
+├── LICENSE
 ├── pyproject.toml
 └── uv.lock
 ```
