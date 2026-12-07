@@ -2,6 +2,7 @@ from app import config, rag
 
 
 def main() -> None:
+    """CLI-точка входа для индексации новых документов из папки docs в ChromaDB."""
     added = rag.index_docs()
     if added:
         print(f"Проиндексировано новых фрагментов: {added}")

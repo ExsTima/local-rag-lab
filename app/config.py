@@ -1,8 +1,10 @@
 import os
 from dotenv import load_dotenv
 
+# Загружаем переменные окружения из .env до чтения настроек
 load_dotenv()
 
+# Значения по умолчанию позволяют запускать сервис без .env локально и в тестах
 DB_PATH = os.getenv("DB_PATH", "app.db")
 CHROMA_PATH = os.getenv("CHROMA_PATH", "./chroma_db")
 DOCS_DIR = os.getenv("DOCS_DIR", "./docs")
